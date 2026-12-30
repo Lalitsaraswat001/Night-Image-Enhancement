@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina AI | Night Image Enhancement</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">✦</span>
+            LUMINA <span>AI</span>
+        </a>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI ENGINE READY
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="eyebrow">
+                <span>✧</span> AI POWERED IMAGE PROCESSING
+            </div>
+
+            <h1>
+                Bring Your Night Images
+                <span>Into The Light.</span>
+            </h1>
+
+            <p>
+                Transform dark, low-light photographs into clearer
+                and brighter images using Zero-DCE deep learning.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="upload-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Upload Image</h2>
+                        <p>Select a night image to enhance.</p>
+                    </div>
+                    <span class="step-number">01</span>
+                </div>
+
+                <label class="upload-area" id="dropArea">
+
+                    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Drop your image here</h3>
+
+                    <p>or <span>browse files</span> from your device</p>
+
+                    <small>JPG, PNG, WEBP · Maximum 10 MB</small>
+                </label>
+
+                <div class="upload-preview" id="uploadPreview" hidden>
+                    <img id="previewImage" alt="Selected image preview">
+
+                    <div class="preview-details">
+                        <strong>✓ Image Selected</strong>
+                        <span id="previewName"></span>
+                    </div>
+                </div>
+
+                <div class="selected-file" id="selectedFile">
+                    No image selected
+                </div>
+
+                <button id="enhanceBtn" class="enhance-btn" disabled>
+                    <span>✦</span>
+                    Enhance Image
+                </button>
+
+                <div class="loader" id="loader" hidden>
+                    <div class="spinner"></div>
+                    <p>AI is enhancing your image...</p>
+                    <small>Powered by Zero-DCE</small>
+                </div>
+
+            </div>
+
+            <div class="result-card" id="resultCard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Image Comparison</h2>
+                        <p>Compare original and enhanced results.</p>
+                    </div>
+                    <span class="step-number">02</span>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">◐</div>
+                    <h3>Your results will appear here</h3>
+                    <p>Upload an image and start AI enhancement.</p>
+                </div>
+
+                <div class="comparison" id="comparison" hidden>
+
+                    <div class="comparison-stage" id="comparisonStage">
+
+                        <img id="originalImage" class="comparison-image" alt="Original night image">
+
+                        <div class="enhanced-layer" id="enhancedLayer">
+                            <img id="enhancedImage" class="comparison-image" alt="AI enhanced night image">
+                        </div>
+
+                        <span class="image-label original-label">
+                            ORIGINAL
+                        </span>
+
+                        <span class="image-label enhanced-label">
+                            ENHANCED
+                        </span>
+
+                        <div class="comparison-line" id="comparisonLine">
+                            <div class="comparison-handle">↔</div>
+                        </div>
+
+                        <input type="range" id="comparisonSlider" min="0" max="100" value="50"
+                            aria-label="Compare original and enhanced images">
+
+                    </div>
+
+                    <p class="slider-hint">
+                        ← Drag the slider to compare images →
+                    </p>
+
+                    <a id="downloadBtn" class="download-btn" href="#" download="enhanced-image.jpg">
+                        ↓ Download Enhanced Image
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="technology">
+            <div class="tech-item">
+                <span>✦</span>
+                <div>
+                    <strong>Zero-DCE</strong>
+                    <small>Deep Learning Model</small>
+                </div>
+            </div>
+
+            <div class="tech-item">
+                <span>◈</span>
+                <div>
+                    <strong>PyTorch + CUDA</strong>
+                    <small>GPU Acceleration</small>
+                </div>
+            </div>
+
+            <div class="tech-item">
+                <span>⌘</span>
+                <div>
+                    <strong>AI Processing</strong>
+                    <small>Automatic Enhancement</small>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Built with AI & Deep Learning · Night Image Enhancement
+    </footer>
+
+</body>
+
+</html>
